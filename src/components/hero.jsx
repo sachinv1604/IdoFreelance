@@ -158,7 +158,7 @@ export default function Hero() {
                 initial={{ y: '110%', skewY: 2 }}
                 animate={{ y: 0, skewY: 0 }}
                 transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="block font-editorial italic text-5xl sm:text-7xl md:text-8xl font-normal leading-[1.02] text-[#072B17]"
+                className="block font-editorial italic text-5xl sm:text-4xl md:text-6xl font-normal leading-[1.02] text-[#072B17]"
               >
                 Intelligent Systems,
               </motion.span>
