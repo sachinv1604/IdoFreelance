@@ -1,17 +1,28 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles, CheckCircle2, TrendingUp, Layers } from 'lucide-react';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
+
+const tickerItems = [
+  'AI VIDEO PRODUCTION',
+  'AI VOICE AGENTS',
+  'WHATSAPP AI BOTS',
+  'WORKFLOW AUTOMATION',
+  'HIGH-CONVERTING WEBSITES',
+  'BRAND IDENTITY & POSTERS',
+  'CUSTOM AI INTEGRATIONS',
+];
 
 export default function Hero() {
   const canvasRef = useRef(null);
 
+  // Interactive Neural Mesh & Signal Pulse Canvas
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animationFrameId;
+    let animId;
     let width = (canvas.width = canvas.parentElement.offsetWidth);
     let height = (canvas.height = canvas.parentElement.offsetHeight);
 
@@ -22,224 +33,254 @@ export default function Hero() {
     };
     window.addEventListener('resize', handleResize);
 
-    // Mouse tracking for gentle interactive air currents
-    const mouse = { x: -1000, y: -1000, radius: 110 };
-    const handleMouseMove = (e) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
-    };
-    const handleMouseLeave = () => {
-      mouse.x = -1000;
-      mouse.y = -1000;
-    };
-
+    const pointer = { x: -9999, y: -9999, radius: 210 };
     const container = canvas.parentElement;
-    container.addEventListener('mousemove', handleMouseMove);
-    container.addEventListener('mouseleave', handleMouseLeave);
 
-    // Generate only snowflakes (no dots, no lines)
-    const PARTICLE_COUNT = 55;
-    const particles = Array.from({ length: PARTICLE_COUNT }, () => ({
+    const onMove = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+    };
+    const onLeave = () => {
+      pointer.x = -9999;
+      pointer.y = -9999;
+    };
+
+    container.addEventListener('mousemove', onMove);
+    container.addEventListener('mouseleave', onLeave);
+
+    const NODE_COUNT = 46;
+    const nodes = Array.from({ length: NODE_COUNT }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      radius: Math.random() * 5 + 4, // 4px to 9px snowflake size
-      speedY: Math.random() * 0.9 + 0.5,
-      speedX: Math.random() * 0.4 - 0.2,
-      opacity: Math.random() * 0.6 + 0.35,
-      swing: Math.random() * Math.PI * 2,
-      swingSpeed: Math.random() * 0.02 + 0.008,
-      drift: Math.random() * 1.0 + 0.4,
-      rotation: Math.random() * Math.PI * 2,
-      rotationSpeed: (Math.random() - 0.5) * 0.02,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r: Math.random() * 1.8 + 1.4,
+      pulse: Math.random() * Math.PI * 2,
     }));
 
-    function drawSnowflake(context, x, y, r, opacity, rotation) {
-      context.save();
-      context.translate(x, y);
-      context.rotate(rotation);
-      context.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
-      context.shadowColor = 'rgba(175, 145, 110, 0.4)';
-      context.shadowBlur = 4;
-      context.lineWidth = Math.max(1, r * 0.18);
-      context.beginPath();
-      for (let i = 0; i < 6; i++) {
-        context.rotate(Math.PI / 3);
-        context.moveTo(0, 0);
-        context.lineTo(0, r);
-        // Snowflake crystal branches
-        context.moveTo(0, r * 0.65);
-        context.lineTo(-r * 0.35, r * 0.95);
-        context.moveTo(0, r * 0.65);
-        context.lineTo(r * 0.35, r * 0.95);
-        if (r > 6) {
-          context.moveTo(0, r * 0.35);
-          context.lineTo(-r * 0.2, r * 0.55);
-          context.moveTo(0, r * 0.35);
-          context.lineTo(r * 0.2, r * 0.55);
-        }
-      }
-      context.stroke();
-      context.restore();
-    }
-
-    let frame = 0;
-    const render = () => {
-      frame++;
+    const draw = () => {
       ctx.clearRect(0, 0, width, height);
 
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+        n.pulse += 0.03;
 
-        // Update gentle swaying and rotation
-        p.swing += p.swingSpeed;
-        p.rotation += p.rotationSpeed;
-        p.y += p.speedY;
-        p.x += Math.sin(p.swing) * p.drift + p.speedX;
+        if (n.x < 0 || n.x > width) n.vx *= -1;
+        if (n.y < 0 || n.y > height) n.vy *= -1;
 
-        // Mouse gentle push interaction
-        const dx = p.x - mouse.x;
-        const dy = p.y - mouse.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < mouse.radius) {
-          const force = (mouse.radius - dist) / mouse.radius;
-          p.x += (dx / dist) * force * 2.5;
-          p.y += (dy / dist) * force * 2.5;
+        // Gentle magnetic pull toward cursor
+        const dxP = pointer.x - n.x;
+        const dyP = pointer.y - n.y;
+        const distP = Math.sqrt(dxP * dxP + dyP * dyP);
+        if (distP < pointer.radius && distP > 1) {
+          n.x += (dxP / distP) * 0.65;
+          n.y += (dyP / distP) * 0.65;
         }
 
-        // Wrap around borders
-        if (p.y > height + 15) {
-          p.y = -15;
-          p.x = Math.random() * width;
+        // Draw connections to nearby nodes
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const dx = m.x - n.x;
+          const dy = m.y - n.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 145) {
+            const alpha = (1 - dist / 145) * 0.22;
+            const nearPointer = distP < pointer.radius;
+            ctx.strokeStyle = nearPointer
+              ? `rgba(85, 125, 20, ${alpha * 2.1})`
+              : `rgba(7, 43, 23, ${alpha})`;
+            ctx.lineWidth = nearPointer ? 1.25 : 0.85;
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(m.x, m.y);
+            ctx.stroke();
+          }
         }
-        if (p.x < -15) p.x = width + 15;
-        if (p.x > width + 15) p.x = -15;
 
-        // Draw only snowflake crystals
-        drawSnowflake(ctx, p.x, p.y, p.radius, p.opacity, p.rotation);
+        // Draw node
+        const active = distP < pointer.radius;
+        const glow = 0.5 + 0.5 * Math.sin(n.pulse);
+        ctx.fillStyle = active
+          ? `rgba(130, 184, 35, ${0.65 + glow * 0.35})`
+          : `rgba(7, 43, 23, ${0.22 + glow * 0.15})`;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, active ? n.r * 1.55 : n.r, 0, Math.PI * 2);
+        ctx.fill();
       }
 
-      animationFrameId = requestAnimationFrame(render);
+      animId = requestAnimationFrame(draw);
     };
 
-    render();
+    draw();
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      cancelAnimationFrame(animId);
       window.removeEventListener('resize', handleResize);
-      container.removeEventListener('mousemove', handleMouseMove);
-      container.removeEventListener('mouseleave', handleMouseLeave);
+      container.removeEventListener('mousemove', onMove);
+      container.removeEventListener('mouseleave', onLeave);
     };
   }, []);
 
   return (
-    <section id="home" className="relative pt-36 pb-24 md:pt-44 md:pb-32 overflow-hidden bg-[#FAF7F2]">
-      {/* Interactive Snowflake & Rain Canvas */}
+    <section
+      id="home"
+      className="relative pt-32 sm:pt-40 pb-0 overflow-hidden bg-[#F7F8F5] border-b border-[#E0E5DA]"
+    >
+      {/* Interactive Neural Mesh Canvas */}
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 w-full h-full pointer-events-none z-10"
+        className="absolute inset-0 w-full h-full pointer-events-none z-0"
       />
 
-      {/* Subtle warm ambient background glow */}
-      <div className="absolute top-16 left-1/2 -translate-x-1/2 w-[720px] h-[360px] bg-gradient-to-b from-[#EFE5D3]/60 via-[#F3ECE1]/30 to-transparent blur-3xl pointer-events-none rounded-full" />
+      {/* Subtle architectural radial glow */}
+      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[760px] h-[440px] bg-radial from-[#82B823]/16 via-[#557D14]/6 to-transparent blur-3xl pointer-events-none" />
 
-      <div className="container mx-auto px-6 relative z-20">
-        {/* Centered Editorial Header */}
-        <div className="text-center max-w-4xl mx-auto">
+      <div className="container mx-auto px-5 sm:px-6 relative z-10 pb-20 md:pb-28">
+        <div className="max-w-4xl mx-auto text-center">
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EFE8DA] border border-[#E0D5C1] text-xs font-semibold tracking-wide text-[#453F36] mb-6 shadow-xs"
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#072B17] text-white shadow-sm mb-7"
           >
-            <span className="w-2 h-2 rounded-full bg-[#4E6047] animate-pulse" />
-            <span>Available for Freelance & Local Business Growth</span>
+            <Sparkles size={13} className="text-[#82B823] animate-pulse" />
+            <span className="font-mono-tech text-[11px] font-semibold tracking-wider uppercase">
+              AI-First Digital Services Agency
+            </span>
           </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="tracking-tight"
-          >
-            <span className="font-editorial italic text-4xl sm:text-6xl md:text-7xl font-normal text-[#191816] block leading-[1.1]">
-              Elevate Your Brand,
+          <h1 className="tracking-tight text-[#072B17]">
+            <span className="block overflow-hidden">
+              <motion.span
+                initial={{ y: '110%', skewY: 2 }}
+                animate={{ y: 0, skewY: 0 }}
+                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                className="block font-editorial italic text-5xl sm:text-7xl md:text-8xl font-normal leading-[1.02] text-[#072B17]"
+              >
+                Intelligent Systems,
+              </motion.span>
             </span>
-            <span className="font-sans font-extrabold text-3xl sm:text-5xl md:text-6xl text-[#191816] block mt-1 tracking-tight leading-[1.15]">
-              Supercharge Your Digital Growth
+
+            <span className="block overflow-hidden mt-1.5">
+              <motion.span
+                initial={{ y: '110%', skewY: 2 }}
+                animate={{ y: 0, skewY: 0 }}
+                transition={{ duration: 0.8, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+                className="block font-display text-4xl sm:text-6xl md:text-7xl font-extrabold leading-[1.06] tracking-tight"
+              >
+                Built for{' '}
+                <span className="text-[#557D14] relative inline-block">
+                  Scale.
+                  <motion.svg
+                    viewBox="0 0 220 14"
+                    fill="none"
+                    className="absolute -bottom-1.5 left-0 w-full h-3 text-[#82B823]"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 1 }}
+                    transition={{ duration: 0.9, delay: 0.55, ease: 'easeOut' }}
+                  >
+                    <motion.path
+                      d="M3 10.5C58 3.5 142 2.5 217 8.5"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                      strokeLinecap="round"
+                    />
+                  </motion.svg>
+                </span>
+              </motion.span>
             </span>
-          </motion.h1>
+          </h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15 }}
-            className="text-base sm:text-lg md:text-xl text-[#6C665D] mt-6 max-w-2xl mx-auto leading-relaxed"
+            transition={{ duration: 0.65, delay: 0.28 }}
+            className="text-base sm:text-lg md:text-xl text-[#516358] mt-7 max-w-2xl mx-auto leading-relaxed"
           >
-            All-in-one digital partner for graphic design, modern high-converting websites,
-            and social media management — built to help local businesses thrive.
+            From <span className="text-[#072B17] font-semibold">AI Video Ads</span> &amp;{' '}
+            <span className="text-[#072B17] font-semibold">24/7 AI Voice Agents</span> to{' '}
+            <span className="text-[#072B17] font-semibold">high-converting websites</span> and brand
+            design — we engineer modern growth for ambitious businesses.
           </motion.p>
 
           {/* Action Buttons */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.25 }}
-            className="flex flex-wrap items-center justify-center gap-3.5 mt-8"
+            transition={{ duration: 0.65, delay: 0.38 }}
+            className="flex flex-wrap items-center justify-center gap-3.5 mt-9"
           >
             <motion.a
-              href="#graphic-designing"
-              whileHover={{ scale: 1.03 }}
+              href="#services"
+              whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.97 }}
-              className="px-7 py-3 rounded-full bg-[#191816] hover:bg-[#2C2925] text-[#FAF7F2] font-semibold text-sm inline-flex items-center gap-2.5 shadow-md shadow-[#191816]/10 transition-all"
+              className="group px-7 py-3.5 rounded-full bg-[#072B17] hover:bg-[#0C3B21] text-white font-semibold text-sm inline-flex items-center gap-3 shadow-[0_14px_30px_-8px_rgba(7,43,23,0.45)] transition-all"
             >
-              <span>View My Work</span>
-              <span className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-xs">
-                →
+              <span>Explore AI &amp; Digital Services</span>
+              <span className="w-6 h-6 rounded-full bg-[#557D14] group-hover:bg-[#82B823] group-hover:text-[#072B17] flex items-center justify-center transition-colors">
+                <ArrowUpRight size={14} />
               </span>
             </motion.a>
 
             <motion.a
               href={`https://wa.me/918762457716?text=${encodeURIComponent(
-                "Hi Sachin, I'd like to talk about a project for my business."
+                "Hi Sachin, I'd like to talk about AI & digital services for my business."
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.03 }}
+              whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.97 }}
-              className="px-7 py-3 rounded-full bg-[#ECE5D8] hover:bg-[#E2D9C9] text-[#191816] border border-[#DDD3BF] font-semibold text-sm inline-flex items-center gap-2 transition-all shadow-xs"
+              className="px-7 py-3.5 rounded-full bg-white hover:bg-[#EDF5DE] text-[#072B17] border border-[#CDD5C4] hover:border-[#557D14] font-semibold text-sm inline-flex items-center gap-2 transition-all shadow-xs"
             >
-              <span>Hire Me</span>
-              <ArrowRight size={15} />
+              <span>Book a Discovery Chat</span>
             </motion.a>
           </motion.div>
 
-          {/* Value Badges to fill the space cleanly and build trust */}
+          {/* Studio Telemetry Metrics */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.35 }}
-            className="mt-14 pt-8 border-t border-[#EAE2D2]/80 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs sm:text-sm text-[#5A5245]"
+            transition={{ duration: 0.65, delay: 0.48 }}
+            className="mt-14 pt-8 border-t border-[#E0E5DA] grid grid-cols-3 gap-4 max-w-xl mx-auto"
           >
-            <div className="flex items-center gap-2 font-medium">
-              <span className="w-5 h-5 rounded-full bg-[#EFE8DA] flex items-center justify-center text-[#4E6047]">
-                ✓
-              </span>
-              <span>150+ Client Posters & Designs</span>
+            <div>
+              <p className="font-display text-2xl sm:text-4xl font-extrabold text-[#557D14]">AI-First</p>
+              <p className="font-mono-tech text-[11px] text-[#516358] uppercase tracking-wider mt-1">
+                Video, Voice &amp; Bots
+              </p>
             </div>
-            <div className="flex items-center gap-2 font-medium">
-              <span className="w-5 h-5 rounded-full bg-[#EFE8DA] flex items-center justify-center text-[#4E6047]">
-                ✓
-              </span>
-              <span>Fast & Mobile-First Websites</span>
+            <div>
+              <p className="font-display text-2xl sm:text-4xl font-extrabold text-[#072B17]">150+</p>
+              <p className="font-mono-tech text-[11px] text-[#516358] uppercase tracking-wider mt-1">
+                Creative Assets
+              </p>
             </div>
-            <div className="flex items-center gap-2 font-medium">
-              <span className="w-5 h-5 rounded-full bg-[#EFE8DA] flex items-center justify-center text-[#4E6047]">
-                ✓
-              </span>
-              <span>Direct WhatsApp Communication</span>
+            <div>
+              <p className="font-display text-2xl sm:text-4xl font-extrabold text-[#072B17]">7+</p>
+              <p className="font-mono-tech text-[11px] text-[#516358] uppercase tracking-wider mt-1">
+                Live Web Apps
+              </p>
             </div>
           </motion.div>
+        </div>
+      </div>
+
+      {/* Kinetic Ticker Strip */}
+      <div className="bg-[#072B17] text-[#F7F8F5] py-3.5 border-y border-[#144D2D] relative z-10">
+        <div className="marquee">
+          <div className="marquee-track items-center gap-8">
+            {[...tickerItems, ...tickerItems, ...tickerItems].map((item, idx) => (
+              <div key={idx} className="flex items-center gap-8 shrink-0">
+                <span className="font-mono-tech text-xs font-semibold tracking-[0.18em] text-[#EDF5DE]">
+                  {item}
+                </span>
+                <span className="w-2 h-2 rounded-full bg-[#82B823]" />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

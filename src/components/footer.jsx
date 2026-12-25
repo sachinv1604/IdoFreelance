@@ -1,27 +1,24 @@
 import { Github, Linkedin, ArrowUpRight } from 'lucide-react';
-import logoImg from '../assets/logo.jpeg';
+import logoImg from '../assets/new_logo.png';
 
 export default function Footer({ setView }) {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#191816] text-[#FAF7F2] border-t border-[#2A2723] pt-16 pb-10">
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+    <footer className="bg-[#041B0E] text-[#F7F8F5] border-t border-[#144D2D] pt-16 pb-10 relative overflow-hidden">
+      <div className="container mx-auto px-5 sm:px-6 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-14">
           {/* Brand Info */}
           <div className="col-span-1 lg:col-span-1">
-            <div className="flex items-center gap-3 mb-5">
+            <div className="inline-flex items-center bg-white rounded-2xl px-3.5 py-2 mb-5 shadow-sm">
               <img
                 src={logoImg}
-                alt="IedoFreelance Logo"
-                className="h-9 w-auto object-contain rounded-md bg-white p-0.5"
+                alt="IdoFreelance Digital Services Agency"
+                className="h-9 w-auto object-contain"
               />
-              <span className="text-lg font-semibold tracking-tight text-[#FAF7F2]">
-                IedoFreelance
-              </span>
             </div>
-            <p className="text-[#9E978C] text-sm leading-relaxed mb-6">
-              Empowering local businesses with high-quality graphic design, Google business optimization, and custom web development.
+            <p className="text-[#EDF5DE]/70 text-sm leading-relaxed mb-6">
+              Empowering local businesses and creators with sharp graphic design, Google Business optimization, and high-converting web engineering.
             </p>
             <div className="flex gap-3">
               <a
@@ -29,7 +26,7 @@ export default function Footer({ setView }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Github"
-                className="w-10 h-10 rounded-full bg-[#262421] border border-[#38342E] flex items-center justify-center text-[#DDD3BF] hover:text-white hover:bg-[#3D3934] transition-all"
+                className="w-10 h-10 rounded-full bg-[#072B17] border border-[#144D2D] flex items-center justify-center text-[#EDF5DE] hover:text-[#041B0E] hover:bg-[#82B823] hover:border-[#82B823] transition-all"
               >
                 <Github size={18} />
               </a>
@@ -38,7 +35,7 @@ export default function Footer({ setView }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Linkedin"
-                className="w-10 h-10 rounded-full bg-[#262421] border border-[#38342E] flex items-center justify-center text-[#DDD3BF] hover:text-white hover:bg-[#3D3934] transition-all"
+                className="w-10 h-10 rounded-full bg-[#072B17] border border-[#144D2D] flex items-center justify-center text-[#EDF5DE] hover:text-[#041B0E] hover:bg-[#82B823] hover:border-[#82B823] transition-all"
               >
                 <Linkedin size={18} />
               </a>
@@ -47,94 +44,102 @@ export default function Footer({ setView }) {
 
           {/* Services */}
           <div>
-            <h4 className="text-[#FAF7F2] font-bold mb-5 text-sm uppercase tracking-wider text-xs">
+            <h4 className="font-mono-tech text-[#82B823] font-bold mb-5 uppercase tracking-wider text-xs">
               Services
             </h4>
             <ul className="space-y-3 text-sm">
               <li>
-                <a href="#services" className="text-[#9E978C] hover:text-[#FAF7F2] transition-colors">
-                  Graphic Design & Posters
+                <a href="#services" className="text-[#EDF5DE]/70 hover:text-white transition-colors">
+                  Graphic Design &amp; Posters
                 </a>
               </li>
               <li>
-                <a href="#services" className="text-[#9E978C] hover:text-[#FAF7F2] transition-colors">
+                <a href="#services" className="text-[#EDF5DE]/70 hover:text-white transition-colors">
                   Landing Page Development
                 </a>
               </li>
-
-
+              <li>
+                <a href="#services" className="text-[#EDF5DE]/70 hover:text-white transition-colors">
+                  Social Media Management
+                </a>
+              </li>
+              <li>
+                <a href="#services" className="text-[#EDF5DE]/70 hover:text-white transition-colors">
+                  Google Business Setup
+                </a>
+              </li>
             </ul>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-[#FAF7F2] font-bold mb-5 text-sm uppercase tracking-wider text-xs">
+            <h4 className="font-mono-tech text-[#82B823] font-bold mb-5 uppercase tracking-wider text-xs">
               Quick Links
             </h4>
             <ul className="space-y-3 text-sm">
               <li>
-                <a href="#home" className="text-[#9E978C] hover:text-[#FAF7F2] transition-colors">
+                <a href="#home" className="text-[#EDF5DE]/70 hover:text-white transition-colors">
                   Home
                 </a>
               </li>
               <li>
-                <a href="#graphic-designing" className="text-[#9E978C] hover:text-[#FAF7F2] transition-colors">
+                <a href="#graphic-designing" className="text-[#EDF5DE]/70 hover:text-white transition-colors">
                   Portfolio Gallery
                 </a>
               </li>
               <li>
-                <a href="#web-development" className="text-[#9E978C] hover:text-[#FAF7F2] transition-colors">
+                <a href="#web-development" className="text-[#EDF5DE]/70 hover:text-white transition-colors">
                   Websites
                 </a>
               </li>
               <li>
-                <a href="#pricing" className="text-[#9E978C] hover:text-[#FAF7F2] transition-colors">
+                <a href="#pricing" className="text-[#EDF5DE]/70 hover:text-white transition-colors">
                   Pricing Plans
                 </a>
               </li>
               <li>
-                <a href="#contact" className="text-[#9E978C] hover:text-[#FAF7F2] transition-colors">
-                  Contact & Inquiry
+                <a href="#contact" className="text-[#EDF5DE]/70 hover:text-white transition-colors">
+                  Contact &amp; Inquiry
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Newsletter */}
+          {/* Direct Contact */}
           <div>
-            <h4 className="text-[#FAF7F2] font-bold mb-5 text-sm uppercase tracking-wider text-xs">
+            <h4 className="font-mono-tech text-[#82B823] font-bold mb-5 uppercase tracking-wider text-xs">
               Direct Contact
             </h4>
-            <p className="text-[#9E978C] text-sm mb-4">
-              Have a quick question or looking for a quote?
+            <p className="text-[#EDF5DE]/70 text-sm mb-4">
+              Have a quick question or looking for a custom quote?
             </p>
             <a
               href="https://wa.me/918762457716"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-between w-full p-3 rounded-2xl bg-[#262421] border border-[#38342E] text-xs font-semibold text-[#FAF7F2] hover:bg-[#322F2A] transition-all"
+              className="group inline-flex items-center justify-between w-full p-3.5 rounded-2xl bg-[#072B17] border border-[#144D2D] text-xs font-semibold text-white hover:bg-[#557D14] hover:border-[#82B823] transition-all"
             >
               <span>Chat on WhatsApp</span>
-              <ArrowUpRight size={15} />
+              <ArrowUpRight size={15} className="text-[#82B823] group-hover:text-white" />
             </a>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-[#2A2723] pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
-          <p className="text-[#7A7367]">
-            © {currentYear} Sachin N V · <span className="text-[#9E978C]">IedoFreelance</span>. All rights reserved.
+        <div className="border-t border-[#144D2D] pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
+          <p className="text-[#EDF5DE]/60">
+            &copy; {currentYear} Sachin N V &middot; <span className="text-white font-semibold">IdoFreelance</span>. All rights reserved.
           </p>
           <div className="flex gap-6">
             <button
               onClick={() => setView('privacy')}
-              className="text-[#9E978C] hover:text-[#FAF7F2] transition-colors cursor-pointer"
+              className="text-[#EDF5DE]/70 hover:text-[#82B823] transition-colors cursor-pointer"
             >
               Privacy Policy
             </button>
             <button
               onClick={() => setView('terms')}
-              className="text-[#9E978C] hover:text-[#FAF7F2] transition-colors cursor-pointer"
+              className="text-[#EDF5DE]/70 hover:text-[#82B823] transition-colors cursor-pointer"
             >
               Terms of Service
             </button>

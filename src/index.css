@@ -2,20 +2,31 @@
 
 @theme {
   --font-serif: "Instrument Serif", Georgia, Cambria, serif;
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-brand: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-cream-50: #fdfbf7;
-  --color-cream-100: #faf7f2;
-  --color-cream-200: #f3ece1;
-  --color-cream-300: #e8dec8;
-  --color-cream-400: #ddd0b6;
-  --color-warm-dark: #191816;
-  --color-warm-charcoal: #2a2723;
-  --color-warm-muted: #6c665d;
-  --color-warm-border: #e6dfc5;
-  --color-olive-600: #4e6047;
-  --color-olive-700: #3e4e38;
+  /* IdoFreelance Brand Palette — Derived from new_logo.jpeg */
+  --color-forest-950: #041b0e;
+  --color-forest-900: #072b17;
+  --color-forest-800: #0c3b21;
+  --color-forest-700: #144d2d;
+
+  --color-olive-600: #557d14;
+  --color-olive-500: #66941a;
+  --color-olive-400: #82b823;
+  --color-olive-100: #edf5de;
+
+  --color-canvas-50: #ffffff;
+  --color-canvas-100: #f7f8f5;
+  --color-canvas-200: #eef1ea;
+  --color-canvas-300: #e0e5da;
+  --color-canvas-400: #cdd5c4;
+
+  --color-ink-900: #072b17;
+  --color-ink-700: #244030;
+  --color-ink-500: #516358;
+  --color-ink-400: #78887e;
 }
 
 html {
@@ -24,45 +35,89 @@ html {
 }
 
 body {
-  background-color: #faf7f2;
-  color: #191816;
+  background-color: #f7f8f5;
+  color: #072b17;
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 .font-editorial {
   font-family: "Instrument Serif", Georgia, Cambria, serif;
 }
 
-.font-brand {
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+.font-display {
+  font-family: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+  letter-spacing: -0.02em;
 }
 
-/* Warm, modern scrollbar matching the editorial cream aesthetic */
+@keyframes headerBorderSpin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.header-moving-border {
+  animation: headerBorderSpin 4.5s linear infinite;
+}
+
+.header-border-mask {
+  padding: 3.5px;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Technical architectural grid background */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(7, 43, 23, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(7, 43, 23, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-tech-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(130, 184, 35, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(130, 184, 35, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Crisp custom scrollbar matching the forest & olive aesthetic */
 .trendy-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(25, 24, 22, 0.35) rgba(235, 229, 216, 0.6);
+  scrollbar-color: #072b17 #eef1ea;
 }
 .trendy-scrollbar::-webkit-scrollbar {
-  height: 8px;
-  width: 8px;
+  height: 7px;
+  width: 7px;
 }
 .trendy-scrollbar::-webkit-scrollbar-track {
-  background: rgba(238, 233, 222, 0.8);
+  background: #eef1ea;
   border-radius: 9999px;
 }
 .trendy-scrollbar::-webkit-scrollbar-thumb {
-  background: #191816;
+  background: #072b17;
   border-radius: 9999px;
-  border: 2px solid rgba(238, 233, 222, 0.8);
+  border: 1.5px solid #eef1ea;
 }
 .trendy-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #4e6047;
+  background: #557d14;
 }
 
-/* Auto sliding service marquee */
+/* Kinetic marquee */
 @keyframes marqueeShift {
   0% {
     transform: translateX(0);
@@ -79,10 +134,14 @@ body {
 .marquee-track {
   width: max-content;
   display: flex;
-  gap: 1.5rem;
-  animation: marqueeShift 20s linear infinite;
+  animation: marqueeShift 28s linear infinite;
 }
 
 .marquee:hover .marquee-track {
   animation-play-state: paused;
+}
+
+/* Subtle noise grain overlay for tactile print/studio feel */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
 }
