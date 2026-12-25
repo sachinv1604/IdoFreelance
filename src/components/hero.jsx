@@ -169,7 +169,7 @@ export default function Hero() {
                 initial={{ y: '110%', skewY: 2 }}
                 animate={{ y: 0, skewY: 0 }}
                 transition={{ duration: 0.8, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-                className="block font-display text-4xl sm:text-6xl md:text-7xl font-extrabold leading-[1.06] tracking-tight"
+                className="block font-display text-4xl sm:text-4xl md:text-5xl font-extrabold leading-[1.06] tracking-tight"
               >
                 Built for{' '}
                 <span className="text-[#557D14] relative inline-block">
