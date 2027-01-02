@@ -3,61 +3,62 @@ import { Check, ArrowUpRight, ShieldCheck, Sparkles } from 'lucide-react';
 
 const plans = [
   {
-    name: 'AI Video Starter',
-    code: 'TIER_01',
-    price: '₹799',
-    marketPrice: '₹1,499',
-    description: 'Best for startups & creators launching high-converting AI video ads and product visuals.',
+    name: 'AI Video & Ad Pack',
+    code: 'AI VIDEO',
+    price: '₹2,999',
+    marketPrice: '₹5,500',
+    description: 'Studio-grade AI commercials, product visuals, and short-form reels built to convert.',
     features: [
-      '2 AI Video / Reel Promo Ads',
-      'AI-generated product & ad visuals',
-      'AI script & voiceover production',
+      '3 Custom AI Video / Reel Commercials',
+      '5 AI Product Shoot Visuals',
+      'AI Script, Voiceover & Captions',
+      'Ready for Instagram, YouTube & Ads',
       '3 Revisions included',
     ],
     popular: false,
   },
   {
-    name: 'AI Bot & Automation',
-    code: 'TIER_02',
-    price: '₹1,999',
-    marketPrice: '₹3,999',
-    description: 'Great for businesses automating customer replies and lead capture on WhatsApp.',
+    name: 'AI Chatbot & Automation',
+    code: 'BOT + FLOW',
+    price: '₹4,999',
+    marketPrice: '₹9,000',
+    description: 'Automate customer replies, lead capture, and follow-ups on WhatsApp & Web 24/7.',
     features: [
       'WhatsApp or Web AI Chatbot Setup',
-      'Trained on your catalog & FAQs',
-      'Auto lead capture to Google Sheets',
-      '2 AI Promo Reels included',
-      '3 Revisions included',
+      'Trained on your Catalog & FAQs',
+      'Google Sheets & Email Lead Sync',
+      'Automated Inquiry Follow-up Flows',
+      '3 Revisions + 14-day support',
     ],
     popular: false,
   },
   {
-    name: 'Web + AI Launchpad',
-    code: 'TIER_03',
-    price: '₹3,999',
-    marketPrice: '₹7,999',
-    description: 'Complete modern website + 24/7 AI assistant built to convert visitors automatically.',
+    name: 'Website + AI Launchpad',
+    code: 'WEB + AI',
+    price: '₹7,999',
+    marketPrice: '₹14,000',
+    description: 'A fast, custom-engineered business website paired with an embedded AI assistant.',
     features: [
-      'Custom Responsive Business Website',
+      'Custom Responsive Website (React)',
       'Embedded Web & WhatsApp AI Bot',
-      'Automated Inquiry & Booking Flows',
-      'Google Business & SEO Setup',
-      '4 Revisions included',
+      'WhatsApp Booking & Google SEO',
+      '2 AI Promo Video Reels included',
+      '4 Revisions + Live Deployment',
     ],
     popular: true,
   },
   {
-    name: 'AI Voice & Scale Pro',
-    code: 'TIER_04',
-    price: '₹6,499',
-    marketPrice: '₹12,999',
-    description: 'For ambitious brands ready for AI voice agents, custom web apps & full automation.',
+    name: 'AI Voice Agent & Scale',
+    code: 'VOICE + PRO',
+    price: '₹11,999',
+    marketPrice: '₹22,000',
+    description: 'Complete AI-first setup with 24/7 AI voice calling, custom web, and full automation.',
     features: [
-      'Custom Website + AI Integrations',
       '24/7 AI Voice Agent (Calls & Bookings)',
-      'WhatsApp AI Bot + CRM Automation',
-      '4 AI Video Commercials / Reels',
-      '5 Revisions included',
+      'Custom Website + AI Integrations',
+      'WhatsApp Bot + CRM Automation',
+      '4 AI Video Ads + Brand Visuals',
+      '5 Revisions + Priority Support',
     ],
     popular: false,
   },
@@ -79,14 +80,14 @@ export default function Pricing() {
             className="tracking-tight text-[#042B1A]"
           >
             <span className="font-editorial italic text-4xl sm:text-5xl font-normal block">
-              Fresher-Friendly,
+              Startup-Friendly,
             </span>
             <span className="font-display font-extrabold text-3xl sm:text-5xl block mt-1">
-              Transparent Startup Pricing
+              Honest Service Pricing
             </span>
           </motion.h2>
           <p className="text-[#4C5E53] max-w-2xl mx-auto mt-4 text-sm sm:text-base">
-            Agency-quality AI videos, voice agents, chatbots, and websites at early-stage startup rates—built to help you scale without heavy agency retainers.
+            Priced 40% below traditional agencies so growing businesses can deploy real AI videos, chatbots, voice agents, and custom websites without breaking the bank.
           </p>
         </div>
 
@@ -138,7 +139,7 @@ export default function Pricing() {
                     plan.popular ? 'text-[#9CB354]' : 'text-[#526E06]'
                   }`}
                 >
-                  Startup Launch Rate / package
+                  Startup Rate / project
                 </p>
 
                 <p className={`text-xs leading-relaxed mb-6 min-h-[36px] ${plan.popular ? 'text-[#EBF0E1]/80' : 'text-[#4C5E53]'}`}>

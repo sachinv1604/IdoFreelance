@@ -18,7 +18,7 @@ export default function Footer({ setView }) {
               />
             </div>
             <p className="text-[#EBF0E1]/70 text-sm leading-relaxed mb-6">
-              Empowering local businesses and creators with sharp graphic design, Google Business optimization, and high-converting web engineering.
+              AI-first digital services agency building AI video ads, 24/7 AI voice agents, WhatsApp chatbots, custom websites, and brand design.
             </p>
             <div className="flex gap-3">
               <a
@@ -50,22 +50,22 @@ export default function Footer({ setView }) {
             <ul className="space-y-3 text-sm">
               <li>
                 <a href="#services" className="text-[#EBF0E1]/70 hover:text-white transition-colors">
-                  Graphic Design &amp; Posters
+                  AI Video &amp; Reels
                 </a>
               </li>
               <li>
                 <a href="#services" className="text-[#EBF0E1]/70 hover:text-white transition-colors">
-                  Landing Page Development
+                  AI Voice Agents &amp; Chatbots
                 </a>
               </li>
               <li>
-                <a href="#services" className="text-[#EBF0E1]/70 hover:text-white transition-colors">
-                  Social Media Management
+                <a href="#web-development" className="text-[#EBF0E1]/70 hover:text-white transition-colors">
+                  Web Development
                 </a>
               </li>
               <li>
-                <a href="#services" className="text-[#EBF0E1]/70 hover:text-white transition-colors">
-                  Google Business Setup
+                <a href="#graphic-designing" className="text-[#EBF0E1]/70 hover:text-white transition-colors">
+                  Graphic Design &amp; Branding
                 </a>
               </li>
             </ul>

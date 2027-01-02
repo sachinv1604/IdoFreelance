@@ -52,7 +52,7 @@ export default function PrivacyPolicy({ onBack }) {
             </p>
             <ul className="list-disc pl-6 space-y-1.5 text-sm text-[#4C5E53]">
               <li>Respond to your inquiries</li>
-              <li>Provide our services (Graphic Design, Web Development, Social Media, Google Business setup)</li>
+              <li>Provide our services (AI Video &amp; Voice Agents, Chatbots, Web Development, Graphic Design, Google Business setup)</li>
               <li>Communicate regarding ongoing projects and deliverables</li>
             </ul>
           </section>
