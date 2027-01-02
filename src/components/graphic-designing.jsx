@@ -40,11 +40,11 @@ export default function GraphicDesigning() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#CDD5C4] font-mono-tech text-[11px] font-semibold text-[#557D14] mb-3">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#CDD5C4] font-mono-tech text-[11px] font-semibold text-[#526E06] mb-3">
               <Sparkles size={12} />
               <span>[03] VISUAL ARCHIVE · {photos.length} DESIGNS</span>
             </div>
-            <h2 className="tracking-tight text-[#072B17]">
+            <h2 className="tracking-tight text-[#042B1A]">
               <span className="font-editorial italic text-4xl sm:text-5xl font-normal">
                 Visual Identity &amp;{' '}
               </span>
@@ -55,13 +55,13 @@ export default function GraphicDesigning() {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="hidden sm:inline font-mono-tech text-[11px] text-[#516358] mr-2">
+            <span className="hidden sm:inline font-mono-tech text-[11px] text-[#4C5E53] mr-2">
               Click any poster to inspect
             </span>
             <button
               type="button"
               onClick={() => scrollByCards(-1)}
-              className="w-10 h-10 rounded-full flex items-center justify-center bg-white border border-[#CDD5C4] hover:bg-[#072B17] hover:text-white hover:border-[#072B17] text-[#072B17] transition-all shadow-xs cursor-pointer"
+              className="w-10 h-10 rounded-full flex items-center justify-center bg-white border border-[#CDD5C4] hover:bg-[#042B1A] hover:text-white hover:border-[#042B1A] text-[#042B1A] transition-all shadow-xs cursor-pointer"
               aria-label="Scroll left"
             >
               <ChevronLeft size={18} />
@@ -69,7 +69,7 @@ export default function GraphicDesigning() {
             <button
               type="button"
               onClick={() => scrollByCards(1)}
-              className="w-10 h-10 rounded-full flex items-center justify-center bg-white border border-[#CDD5C4] hover:bg-[#072B17] hover:text-white hover:border-[#072B17] text-[#072B17] transition-all shadow-xs cursor-pointer"
+              className="w-10 h-10 rounded-full flex items-center justify-center bg-white border border-[#CDD5C4] hover:bg-[#042B1A] hover:text-white hover:border-[#042B1A] text-[#042B1A] transition-all shadow-xs cursor-pointer"
               aria-label="Scroll right"
             >
               <ChevronRight size={18} />
@@ -92,7 +92,7 @@ export default function GraphicDesigning() {
               transition={{ duration: 0.4, delay: Math.min(idx * 0.03, 0.25) }}
               whileHover={{ y: -6 }}
               onClick={() => setSelectedIndex(idx)}
-              className="snap-start group relative h-[320px] sm:h-[380px] aspect-square flex-none rounded-3xl overflow-hidden border border-[#CDD5C4] bg-white shadow-md hover:shadow-xl hover:border-[#557D14] transition-all duration-300 cursor-pointer text-left"
+              className="snap-start group relative h-[320px] sm:h-[380px] aspect-square flex-none rounded-3xl overflow-hidden border border-[#CDD5C4] bg-white shadow-md hover:shadow-xl hover:border-[#526E06] transition-all duration-300 cursor-pointer text-left"
             >
               <img
                 src={photo.src}
@@ -102,14 +102,14 @@ export default function GraphicDesigning() {
               />
 
               {/* Top-left index tag */}
-              <span className="absolute top-3 left-3 font-mono-tech text-[10px] font-semibold px-2.5 py-1 rounded-full bg-[#072B17]/85 text-white backdrop-blur-md border border-white/15">
+              <span className="absolute top-3 left-3 font-mono-tech text-[10px] font-semibold px-2.5 py-1 rounded-full bg-[#042B1A]/85 text-white backdrop-blur-md border border-white/15">
                 {String(photo.id).padStart(2, '0')} / {photos.length}
               </span>
 
               {/* Hover inspect overlay */}
-              <div className="absolute inset-0 bg-[#041B0E]/35 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#072B17] text-xs font-bold shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform">
-                  <Maximize2 size={13} className="text-[#557D14]" />
+              <div className="absolute inset-0 bg-[#021D11]/35 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#042B1A] text-xs font-bold shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform">
+                  <Maximize2 size={13} className="text-[#526E06]" />
                   Inspect
                 </span>
               </div>
@@ -125,7 +125,7 @@ export default function GraphicDesigning() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] bg-[#041B0E]/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-[70] bg-[#021D11]/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
             onClick={() => setSelectedIndex(null)}
           >
             <motion.div
@@ -137,7 +137,7 @@ export default function GraphicDesigning() {
               className="relative max-w-3xl w-full flex flex-col items-center"
             >
               <div className="w-full flex items-center justify-between text-white mb-3 px-1">
-                <span className="font-mono-tech text-xs text-[#82B823]">
+                <span className="font-mono-tech text-xs text-[#9CB354]">
                   DESIGN_{String(selectedIndex + 1).padStart(2, '0')} // {photos.length}
                 </span>
                 <button
@@ -150,7 +150,7 @@ export default function GraphicDesigning() {
                 </button>
               </div>
 
-              <div className="relative w-full max-h-[78vh] rounded-2xl overflow-hidden border border-[#144D2D] bg-[#072B17] shadow-2xl flex items-center justify-center">
+              <div className="relative w-full max-h-[78vh] rounded-2xl overflow-hidden border border-[#134A31] bg-[#042B1A] shadow-2xl flex items-center justify-center">
                 <img
                   src={photos[selectedIndex].src}
                   alt={`Poster design ${selectedIndex + 1}`}
@@ -162,14 +162,14 @@ export default function GraphicDesigning() {
                 <button
                   type="button"
                   onClick={() => setSelectedIndex((selectedIndex - 1 + photos.length) % photos.length)}
-                  className="px-4 py-2 rounded-full bg-white/10 hover:bg-[#557D14] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-full bg-white/10 hover:bg-[#526E06] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <ChevronLeft size={15} /> Prev
                 </button>
                 <button
                   type="button"
                   onClick={() => setSelectedIndex((selectedIndex + 1) % photos.length)}
-                  className="px-4 py-2 rounded-full bg-white/10 hover:bg-[#557D14] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-full bg-white/10 hover:bg-[#526E06] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   Next <ChevronRight size={15} />
                 </button>

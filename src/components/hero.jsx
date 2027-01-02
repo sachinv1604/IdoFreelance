@@ -90,8 +90,8 @@ export default function Hero() {
             const alpha = (1 - dist / 145) * 0.22;
             const nearPointer = distP < pointer.radius;
             ctx.strokeStyle = nearPointer
-              ? `rgba(85, 125, 20, ${alpha * 2.1})`
-              : `rgba(7, 43, 23, ${alpha})`;
+              ? `rgba(82, 110, 6, ${alpha * 2.0})`
+              : `rgba(4, 43, 26, ${alpha})`;
             ctx.lineWidth = nearPointer ? 1.25 : 0.85;
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
@@ -104,8 +104,8 @@ export default function Hero() {
         const active = distP < pointer.radius;
         const glow = 0.5 + 0.5 * Math.sin(n.pulse);
         ctx.fillStyle = active
-          ? `rgba(130, 184, 35, ${0.65 + glow * 0.35})`
-          : `rgba(7, 43, 23, ${0.22 + glow * 0.15})`;
+          ? `rgba(82, 110, 6, ${0.55 + glow * 0.35})`
+          : `rgba(4, 43, 26, ${0.2 + glow * 0.14})`;
         ctx.beginPath();
         ctx.arc(n.x, n.y, active ? n.r * 1.55 : n.r, 0, Math.PI * 2);
         ctx.fill();
@@ -136,7 +136,7 @@ export default function Hero() {
       />
 
       {/* Subtle architectural radial glow */}
-      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[760px] h-[440px] bg-radial from-[#82B823]/16 via-[#557D14]/6 to-transparent blur-3xl pointer-events-none" />
+      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[760px] h-[440px] bg-radial from-[#526E06]/12 via-[#042B1A]/5 to-transparent blur-3xl pointer-events-none" />
 
       <div className="container mx-auto px-5 sm:px-6 relative z-10 pb-20 md:pb-28">
         <div className="max-w-4xl mx-auto text-center">
@@ -144,21 +144,21 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#072B17] text-white shadow-sm mb-7"
+            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#042B1A] text-white shadow-sm mb-7"
           >
-            <Sparkles size={13} className="text-[#82B823] animate-pulse" />
+            <Sparkles size={13} className="text-[#9CB354] animate-pulse" />
             <span className="font-mono-tech text-[11px] font-semibold tracking-wider uppercase">
               AI-First Digital Services Agency
             </span>
           </motion.div>
 
-          <h1 className="tracking-tight text-[#072B17]">
+          <h1 className="tracking-tight text-[#042B1A]">
             <span className="block overflow-hidden">
               <motion.span
                 initial={{ y: '110%', skewY: 2 }}
                 animate={{ y: 0, skewY: 0 }}
                 transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="block font-display text-4xl sm:text-4xl md:text-6xl font-bold leading-[1.06] tracking-tight text-[#072B17]"
+                className="block font-display text-4xl sm:text-4xl md:text-6xl font-bold leading-[1.06] tracking-tight text-[#042B1A]"
               >
                 Intelligent Systems,
               </motion.span>
@@ -172,12 +172,12 @@ export default function Hero() {
                 className="block font-display text-4xl sm:text-4xl md:text-5xl font-extrabold leading-[1.06] tracking-tight"
               >
                 Built for{' '}
-                <span className="text-[#557D14] relative inline-block">
+                <span className="text-[#526E06] relative inline-block">
                   Scale.
                   <motion.svg
                     viewBox="0 0 220 14"
                     fill="none"
-                    className="absolute -bottom-1.5 left-0 w-full h-3 text-[#82B823]"
+                    className="absolute -bottom-1.5 left-0 w-full h-3 text-[#526E06]"
                     initial={{ pathLength: 0, opacity: 0 }}
                     animate={{ pathLength: 1, opacity: 1 }}
                     transition={{ duration: 0.9, delay: 0.55, ease: 'easeOut' }}
@@ -198,11 +198,11 @@ export default function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.28 }}
-            className="text-base sm:text-lg md:text-xl text-[#516358] mt-7 max-w-2xl mx-auto leading-relaxed"
+            className="text-base sm:text-lg md:text-xl text-[#4C5E53] mt-7 max-w-2xl mx-auto leading-relaxed"
           >
-            From <span className="text-[#072B17] font-semibold">AI Video Ads</span> &amp;{' '}
-            <span className="text-[#072B17] font-semibold">24/7 AI Voice Agents</span> to{' '}
-            <span className="text-[#072B17] font-semibold">high-converting websites</span> and brand
+            From <span className="text-[#042B1A] font-semibold">AI Video Ads</span> &amp;{' '}
+            <span className="text-[#042B1A] font-semibold">24/7 AI Voice Agents</span> to{' '}
+            <span className="text-[#042B1A] font-semibold">high-converting websites</span> and brand
             design — we engineer modern growth for ambitious businesses.
           </motion.p>
 
@@ -217,10 +217,10 @@ export default function Hero() {
               href="#services"
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.97 }}
-              className="group px-7 py-3.5 rounded-full bg-[#072B17] hover:bg-[#0C3B21] text-white font-semibold text-sm inline-flex items-center gap-3 shadow-[0_14px_30px_-8px_rgba(7,43,23,0.45)] transition-all"
+              className="group px-7 py-3.5 rounded-full bg-[#042B1A] hover:bg-[#0A3B25] text-white font-semibold text-sm inline-flex items-center gap-3 shadow-[0_14px_30px_-8px_rgba(4,43,26,0.42)] transition-all"
             >
               <span>Explore AI &amp; Digital Services</span>
-              <span className="w-6 h-6 rounded-full bg-[#557D14] group-hover:bg-[#82B823] group-hover:text-[#072B17] flex items-center justify-center transition-colors">
+              <span className="w-6 h-6 rounded-full bg-[#526E06] group-hover:bg-[#63820C] text-white flex items-center justify-center transition-colors">
                 <ArrowUpRight size={14} />
               </span>
             </motion.a>
@@ -233,7 +233,7 @@ export default function Hero() {
               rel="noopener noreferrer"
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.97 }}
-              className="px-7 py-3.5 rounded-full bg-white hover:bg-[#EDF5DE] text-[#072B17] border border-[#CDD5C4] hover:border-[#557D14] font-semibold text-sm inline-flex items-center gap-2 transition-all shadow-xs"
+              className="px-7 py-3.5 rounded-full bg-white hover:bg-[#EBF0E1] text-[#042B1A] border border-[#CDD5C4] hover:border-[#526E06] font-semibold text-sm inline-flex items-center gap-2 transition-all shadow-xs"
             >
               <span>Book a Discovery Chat</span>
             </motion.a>
@@ -247,20 +247,20 @@ export default function Hero() {
             className="mt-14 pt-8 border-t border-[#E0E5DA] grid grid-cols-3 gap-4 max-w-xl mx-auto"
           >
             <div>
-              <p className="font-display text-2xl sm:text-4xl font-extrabold text-[#557D14]">AI-First</p>
-              <p className="font-mono-tech text-[11px] text-[#516358] uppercase tracking-wider mt-1">
+              <p className="font-display text-2xl sm:text-4xl font-extrabold text-[#526E06]">AI-First</p>
+              <p className="font-mono-tech text-[11px] text-[#4C5E53] uppercase tracking-wider mt-1">
                 Video, Voice &amp; Bots
               </p>
             </div>
             <div>
-              <p className="font-display text-2xl sm:text-4xl font-extrabold text-[#072B17]">150+</p>
-              <p className="font-mono-tech text-[11px] text-[#516358] uppercase tracking-wider mt-1">
+              <p className="font-display text-2xl sm:text-4xl font-extrabold text-[#042B1A]">150+</p>
+              <p className="font-mono-tech text-[11px] text-[#4C5E53] uppercase tracking-wider mt-1">
                 Creative Assets
               </p>
             </div>
             <div>
-              <p className="font-display text-2xl sm:text-4xl font-extrabold text-[#072B17]">7+</p>
-              <p className="font-mono-tech text-[11px] text-[#516358] uppercase tracking-wider mt-1">
+              <p className="font-display text-2xl sm:text-4xl font-extrabold text-[#042B1A]">7+</p>
+              <p className="font-mono-tech text-[11px] text-[#4C5E53] uppercase tracking-wider mt-1">
                 Live Web Apps
               </p>
             </div>
@@ -269,15 +269,15 @@ export default function Hero() {
       </div>
 
       {/* Kinetic Ticker Strip */}
-      <div className="bg-[#072B17] text-[#F7F8F5] py-3.5 border-y border-[#144D2D] relative z-10">
+      <div className="bg-[#042B1A] text-[#F7F8F5] py-3.5 border-y border-[#134A31] relative z-10">
         <div className="marquee">
           <div className="marquee-track items-center gap-8">
             {[...tickerItems, ...tickerItems, ...tickerItems].map((item, idx) => (
               <div key={idx} className="flex items-center gap-8 shrink-0">
-                <span className="font-mono-tech text-xs font-semibold tracking-[0.18em] text-[#EDF5DE]">
+                <span className="font-mono-tech text-xs font-semibold tracking-[0.18em] text-[#EBF0E1]">
                   {item}
                 </span>
-                <span className="w-2 h-2 rounded-full bg-[#82B823]" />
+                <span className="w-2 h-2 rounded-full bg-[#526E06]" />
               </div>
             ))}
           </div>

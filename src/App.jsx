@@ -25,11 +25,11 @@ function App() {
   }, [view]);
 
   return (
-    <div className="min-h-screen bg-[#F7F8F5] text-[#072B17] selection:bg-[#557D14]/25 selection:text-[#072B17] relative">
+    <div className="min-h-screen bg-[#F7F8F5] text-[#042B1A] selection:bg-[#526E06]/25 selection:text-[#042B1A] relative">
       {/* Top scroll telemetry progress bar */}
       {view === 'home' && (
         <motion.div
-          className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#072B17] via-[#557D14] to-[#82B823] origin-left z-[60]"
+          className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#042B1A] via-[#526E06] to-[#63820C] origin-left z-[60]"
           style={{ scaleX }}
         />
       )}

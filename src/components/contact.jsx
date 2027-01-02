@@ -37,15 +37,15 @@ export default function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <div className="mb-8 p-7 rounded-[28px] bg-[#072B17] text-white border border-[#144D2D] shadow-lg relative overflow-hidden">
-              <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-[#557D14]/25 blur-2xl pointer-events-none" />
+            <div className="mb-8 p-7 rounded-[28px] bg-[#042B1A] text-white border border-[#134A31] shadow-lg relative overflow-hidden">
+              <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-[#526E06]/25 blur-2xl pointer-events-none" />
               <div className="flex items-center gap-2 mb-3">
-                <span className="w-2 h-2 rounded-full bg-[#82B823] animate-pulse" />
-                <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-widest text-[#82B823]">
+                <span className="w-2 h-2 rounded-full bg-[#9CB354] animate-pulse" />
+                <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-widest text-[#9CB354]">
                   About The Founder
                 </p>
               </div>
-              <p className="text-[#EDF5DE]/90 leading-relaxed text-sm md:text-base font-editorial italic">
+              <p className="text-[#EBF0E1]/90 leading-relaxed text-sm md:text-base font-editorial italic">
                 &ldquo;Hi, I&rsquo;m Sachin N V, a final year BCA student and passionate designer and web developer.
                 Under <span className="font-sans font-bold text-white not-italic">IdoFreelance</span>, I craft clean,
                 high-impact digital solutions and visual branding for ambitious brands and local businesses.&rdquo;
@@ -53,10 +53,10 @@ export default function Contact() {
             </div>
 
             <div className="mb-8">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#CDD5C4] font-mono-tech text-[11px] font-semibold text-[#557D14] mb-3">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#CDD5C4] font-mono-tech text-[11px] font-semibold text-[#526E06] mb-3">
                 <span>[05] START A PROJECT</span>
               </div>
-              <h2 className="tracking-tight text-[#072B17] mb-3">
+              <h2 className="tracking-tight text-[#042B1A] mb-3">
                 <span className="font-editorial italic text-4xl sm:text-5xl font-normal block">
                   Let&apos;s Connect &amp;
                 </span>
@@ -64,7 +64,7 @@ export default function Contact() {
                   Build Something Iconic
                 </span>
               </h2>
-              <p className="text-[#516358] text-sm sm:text-base leading-relaxed">
+              <p className="text-[#4C5E53] text-sm sm:text-base leading-relaxed">
                 Ready to elevate your brand? Reach out directly via WhatsApp, call, or email.
               </p>
             </div>
@@ -72,14 +72,14 @@ export default function Contact() {
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-[#CDD5C4] shadow-xs">
                 <div className="flex items-center gap-4 min-w-0">
-                  <div className="w-11 h-11 bg-[#EDF5DE] rounded-xl flex items-center justify-center text-[#072B17] shrink-0">
+                  <div className="w-11 h-11 bg-[#EBF0E1] rounded-xl flex items-center justify-center text-[#042B1A] shrink-0">
                     <Mail size={19} />
                   </div>
                   <div className="min-w-0">
-                    <p className="font-mono-tech text-[10px] uppercase text-[#78887E]">Email Address</p>
+                    <p className="font-mono-tech text-[10px] uppercase text-[#738379]">Email Address</p>
                     <a
                       href="mailto:sachinvernekar29@gmail.com"
-                      className="font-semibold text-[#072B17] text-sm hover:text-[#557D14] truncate block"
+                      className="font-semibold text-[#042B1A] text-sm hover:text-[#526E06] truncate block"
                     >
                       sachinvernekar29@gmail.com
                     </a>
@@ -88,25 +88,25 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={() => handleCopy('sachinvernekar29@gmail.com', 'email')}
-                  className="p-2 rounded-xl bg-[#F7F8F5] hover:bg-[#EDF5DE] text-[#516358] hover:text-[#072B17] transition-colors cursor-pointer shrink-0"
+                  className="p-2 rounded-xl bg-[#F7F8F5] hover:bg-[#EBF0E1] text-[#4C5E53] hover:text-[#042B1A] transition-colors cursor-pointer shrink-0"
                   aria-label="Copy email"
                 >
-                  {copiedField === 'email' ? <Check size={15} className="text-[#557D14]" /> : <Copy size={15} />}
+                  {copiedField === 'email' ? <Check size={15} className="text-[#526E06]" /> : <Copy size={15} />}
                 </button>
               </div>
 
               <div className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-[#CDD5C4] shadow-xs">
                 <div className="flex items-center gap-4 min-w-0">
-                  <div className="w-11 h-11 bg-[#EDF5DE] rounded-xl flex items-center justify-center text-[#072B17] shrink-0">
+                  <div className="w-11 h-11 bg-[#EBF0E1] rounded-xl flex items-center justify-center text-[#042B1A] shrink-0">
                     <Phone size={19} />
                   </div>
                   <div className="min-w-0">
-                    <p className="font-mono-tech text-[10px] uppercase text-[#78887E]">WhatsApp &amp; Direct Line</p>
+                    <p className="font-mono-tech text-[10px] uppercase text-[#738379]">WhatsApp &amp; Direct Line</p>
                     <a
                       href="https://wa.me/918762457716"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-[#072B17] text-sm hover:text-[#557D14]"
+                      className="font-semibold text-[#042B1A] text-sm hover:text-[#526E06]"
                     >
                       +91 87624 57716
                     </a>
@@ -115,20 +115,20 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={() => handleCopy('+918762457716', 'phone')}
-                  className="p-2 rounded-xl bg-[#F7F8F5] hover:bg-[#EDF5DE] text-[#516358] hover:text-[#072B17] transition-colors cursor-pointer shrink-0"
+                  className="p-2 rounded-xl bg-[#F7F8F5] hover:bg-[#EBF0E1] text-[#4C5E53] hover:text-[#042B1A] transition-colors cursor-pointer shrink-0"
                   aria-label="Copy phone number"
                 >
-                  {copiedField === 'phone' ? <Check size={15} className="text-[#557D14]" /> : <Copy size={15} />}
+                  {copiedField === 'phone' ? <Check size={15} className="text-[#526E06]" /> : <Copy size={15} />}
                 </button>
               </div>
 
               <div className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-[#CDD5C4] shadow-xs">
-                <div className="w-11 h-11 bg-[#EDF5DE] rounded-xl flex items-center justify-center text-[#072B17] shrink-0">
+                <div className="w-11 h-11 bg-[#EBF0E1] rounded-xl flex items-center justify-center text-[#042B1A] shrink-0">
                   <MapPin size={19} />
                 </div>
                 <div>
-                  <p className="font-mono-tech text-[10px] uppercase text-[#78887E]">Headquarters</p>
-                  <p className="font-semibold text-[#072B17] text-sm">
+                  <p className="font-mono-tech text-[10px] uppercase text-[#738379]">Headquarters</p>
+                  <p className="font-semibold text-[#042B1A] text-sm">
                     Mundgod, Karnataka, India
                   </p>
                 </div>
@@ -145,17 +145,17 @@ export default function Contact() {
           >
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#EEF1EA]">
               <div>
-                <h3 className="font-display text-xl font-bold text-[#072B17]">Send a Quick Brief</h3>
-                <p className="text-xs text-[#78887E] mt-0.5">Direct WhatsApp handoff · Replies within hours</p>
+                <h3 className="font-display text-xl font-bold text-[#042B1A]">Send a Quick Brief</h3>
+                <p className="text-xs text-[#738379] mt-0.5">Direct WhatsApp handoff · Replies within hours</p>
               </div>
-              <span className="w-10 h-10 rounded-full bg-[#EDF5DE] flex items-center justify-center text-[#557D14]">
+              <span className="w-10 h-10 rounded-full bg-[#EBF0E1] flex items-center justify-center text-[#526E06]">
                 <MessageCircle size={18} />
               </span>
             </div>
 
             {/* Quick Select Presets */}
             <div className="mb-5">
-              <p className="font-mono-tech text-[10px] uppercase tracking-wider text-[#78887E] mb-2">
+              <p className="font-mono-tech text-[10px] uppercase tracking-wider text-[#738379] mb-2">
                 Quick Select Scope
               </p>
               <div className="flex flex-wrap gap-2">
@@ -168,8 +168,8 @@ export default function Contact() {
                       onClick={() => setFormData({ ...formData, subject: preset })}
                       className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer border ${
                         selected
-                          ? 'bg-[#072B17] text-white border-[#072B17]'
-                          : 'bg-[#F7F8F5] text-[#244030] border-[#E0E5DA] hover:border-[#557D14]'
+                          ? 'bg-[#042B1A] text-white border-[#042B1A]'
+                          : 'bg-[#F7F8F5] text-[#1E3B2C] border-[#E0E5DA] hover:border-[#526E06]'
                       }`}
                     >
                       {preset}
@@ -182,47 +182,47 @@ export default function Contact() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-[#244030]">Your Name</label>
+                  <label className="text-xs font-semibold text-[#1E3B2C]">Your Name</label>
                   <input
                     type="text"
                     required
                     placeholder="e.g. Ramesh Prabhu"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full bg-[#F7F8F5] border border-[#CDD5C4] rounded-2xl px-4 py-2.5 text-sm text-[#072B17] focus:border-[#557D14] focus:bg-white outline-none transition-all placeholder:text-[#78887E]"
+                    className="w-full bg-[#F7F8F5] border border-[#CDD5C4] rounded-2xl px-4 py-2.5 text-sm text-[#042B1A] focus:border-[#526E06] focus:bg-white outline-none transition-all placeholder:text-[#738379]"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-[#244030]">Email or Phone</label>
+                  <label className="text-xs font-semibold text-[#1E3B2C]">Email or Phone</label>
                   <input
                     type="text"
                     placeholder="ramesh@example.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full bg-[#F7F8F5] border border-[#CDD5C4] rounded-2xl px-4 py-2.5 text-sm text-[#072B17] focus:border-[#557D14] focus:bg-white outline-none transition-all placeholder:text-[#78887E]"
+                    className="w-full bg-[#F7F8F5] border border-[#CDD5C4] rounded-2xl px-4 py-2.5 text-sm text-[#042B1A] focus:border-[#526E06] focus:bg-white outline-none transition-all placeholder:text-[#738379]"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[#244030]">Project Type</label>
+                <label className="text-xs font-semibold text-[#1E3B2C]">Project Type</label>
                 <input
                   type="text"
                   placeholder="e.g. Graphic Designing / Website / GMB setup"
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                  className="w-full bg-[#F7F8F5] border border-[#CDD5C4] rounded-2xl px-4 py-2.5 text-sm text-[#072B17] focus:border-[#557D14] focus:bg-white outline-none transition-all placeholder:text-[#78887E]"
+                  className="w-full bg-[#F7F8F5] border border-[#CDD5C4] rounded-2xl px-4 py-2.5 text-sm text-[#042B1A] focus:border-[#526E06] focus:bg-white outline-none transition-all placeholder:text-[#738379]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[#244030]">Your Message</label>
+                <label className="text-xs font-semibold text-[#1E3B2C]">Your Message</label>
                 <textarea
                   rows="4"
                   placeholder="Briefly describe what your business needs..."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full bg-[#F7F8F5] border border-[#CDD5C4] rounded-2xl px-4 py-2.5 text-sm text-[#072B17] focus:border-[#557D14] focus:bg-white outline-none transition-all resize-none placeholder:text-[#78887E]"
+                  className="w-full bg-[#F7F8F5] border border-[#CDD5C4] rounded-2xl px-4 py-2.5 text-sm text-[#042B1A] focus:border-[#526E06] focus:bg-white outline-none transition-all resize-none placeholder:text-[#738379]"
                 ></textarea>
               </div>
 
@@ -230,7 +230,7 @@ export default function Contact() {
                 type="submit"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full bg-[#072B17] hover:bg-[#557D14] text-white font-semibold py-3.5 rounded-full shadow-md transition-all flex items-center justify-center gap-2 text-sm mt-2 cursor-pointer"
+                className="w-full bg-[#042B1A] hover:bg-[#526E06] text-white font-semibold py-3.5 rounded-full shadow-md transition-all flex items-center justify-center gap-2 text-sm mt-2 cursor-pointer"
               >
                 <span>Send via WhatsApp</span>
                 <Send size={15} />

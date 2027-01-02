@@ -93,16 +93,16 @@ export default function WebDevelopment() {
   return (
     <section
       id="web-development"
-      className="py-20 md:py-28 bg-[#072B17] bg-tech-grid-dark text-[#F7F8F5] border-t border-[#144D2D] relative overflow-hidden"
+      className="py-20 md:py-28 bg-[#042B1A] bg-tech-grid-dark text-[#F7F8F5] border-t border-[#134A31] relative overflow-hidden"
     >
       {/* Ambient olive radial glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[340px] bg-radial from-[#82B823]/16 via-transparent to-transparent blur-3xl pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[340px] bg-radial from-[#9CB354]/16 via-transparent to-transparent blur-3xl pointer-events-none" />
 
       <div className="container mx-auto px-5 sm:px-6 relative z-10 max-w-6xl">
         {/* Header + Interactive Filter Tabs */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0C3B21] border border-[#144D2D] font-mono-tech text-[11px] font-semibold text-[#82B823] mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0A3B25] border border-[#134A31] font-mono-tech text-[11px] font-semibold text-[#9CB354] mb-4">
               <span>[02] BUILT FOR PERFORMANCE</span>
             </div>
             <motion.h2
@@ -111,7 +111,7 @@ export default function WebDevelopment() {
               viewport={{ once: true }}
               className="tracking-tight"
             >
-              <span className="font-editorial italic text-4xl sm:text-5xl font-normal text-[#EDF5DE] block">
+              <span className="font-editorial italic text-4xl sm:text-5xl font-normal text-[#EBF0E1] block">
                 Engineered for Results &amp;
               </span>
               <span className="font-display font-extrabold text-3xl sm:text-5xl text-white block mt-1">
@@ -121,7 +121,7 @@ export default function WebDevelopment() {
           </div>
 
           {/* Filter Pills with Spring layoutId */}
-          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#041B0E] border border-[#144D2D] self-start md:self-auto">
+          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#021D11] border border-[#134A31] self-start md:self-auto">
             {filters.map((f) => {
               const isActive = activeFilter === f;
               return (
@@ -130,14 +130,14 @@ export default function WebDevelopment() {
                   type="button"
                   onClick={() => setActiveFilter(f)}
                   className={`relative px-4 py-1.5 rounded-full font-mono-tech text-[11px] font-semibold transition-colors cursor-pointer ${
-                    isActive ? 'text-[#072B17]' : 'text-[#EDF5DE]/70 hover:text-white'
+                    isActive ? 'text-[#042B1A]' : 'text-[#EBF0E1]/70 hover:text-white'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="web-filter-pill"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 rounded-full bg-[#82B823]"
+                      className="absolute inset-0 rounded-full bg-[#9CB354]"
                     />
                   )}
                   <span className="relative z-10">{f}</span>
@@ -159,28 +159,28 @@ export default function WebDevelopment() {
                 exit={{ opacity: 0, scale: 0.92 }}
                 transition={{ duration: 0.35, delay: index * 0.04, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ y: -6 }}
-                className="group rounded-3xl border border-[#144D2D] hover:border-[#82B823]/70 bg-[#F7F8F5] text-[#072B17] overflow-hidden shadow-[0_20px_50px_-15px_rgba(0,0,0,0.5)] flex flex-col justify-between transition-colors duration-300"
+                className="group rounded-3xl border border-[#134A31] hover:border-[#9CB354]/70 bg-[#F7F8F5] text-[#042B1A] overflow-hidden shadow-[0_20px_50px_-15px_rgba(0,0,0,0.5)] flex flex-col justify-between transition-colors duration-300"
               >
                 <div>
                   {/* Browser-Chrome Top Bar */}
                   <div className="flex items-center justify-between px-4 py-2.5 bg-[#EEF1EA] border-b border-[#E0E5DA]">
                     <div className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#072B17]/30" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#557D14]/60" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#82B823]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#042B1A]/30" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#526E06]/60" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#9CB354]" />
                     </div>
-                    <span className="font-mono-tech text-[10px] text-[#516358] truncate max-w-[155px]">
+                    <span className="font-mono-tech text-[10px] text-[#4C5E53] truncate max-w-[155px]">
                       {site.domain}
                     </span>
                     <span
                       className={`font-mono-tech text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 ${
                         site.status === 'LIVE'
-                          ? 'bg-[#EDF5DE] text-[#557D14]'
-                          : 'bg-[#072B17]/10 text-[#072B17]'
+                          ? 'bg-[#EBF0E1] text-[#526E06]'
+                          : 'bg-[#042B1A]/10 text-[#042B1A]'
                       }`}
                     >
                       {site.status === 'LIVE' && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#557D14] animate-pulse" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#526E06] animate-pulse" />
                       )}
                       {site.status}
                     </span>
@@ -188,19 +188,19 @@ export default function WebDevelopment() {
 
                   <div className="p-6">
                     <div className="flex items-start justify-between gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#072B17] text-[#82B823] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                      <div className="w-10 h-10 rounded-xl bg-[#042B1A] text-[#9CB354] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                         {site.icon}
                       </div>
-                      <span className="font-mono-tech text-[10px] font-semibold text-[#557D14] bg-[#EDF5DE] border border-[#557D14]/20 px-2.5 py-1 rounded-full whitespace-nowrap">
+                      <span className="font-mono-tech text-[10px] font-semibold text-[#526E06] bg-[#EBF0E1] border border-[#526E06]/20 px-2.5 py-1 rounded-full whitespace-nowrap">
                         {site.category}
                       </span>
                     </div>
 
-                    <h3 className="font-display text-xl font-extrabold mt-4 text-[#072B17]">
+                    <h3 className="font-display text-xl font-extrabold mt-4 text-[#042B1A]">
                       {site.title}
                     </h3>
 
-                    <p className="text-xs sm:text-sm text-[#516358] mt-2 leading-relaxed line-clamp-3">
+                    <p className="text-xs sm:text-sm text-[#4C5E53] mt-2 leading-relaxed line-clamp-3">
                       {site.description}
                     </p>
 
@@ -208,7 +208,7 @@ export default function WebDevelopment() {
                       {site.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="font-mono-tech text-[10px] font-medium text-[#244030] bg-[#EEF1EA] border border-[#E0E5DA] px-2.5 py-0.5 rounded-full"
+                          className="font-mono-tech text-[10px] font-medium text-[#1E3B2C] bg-[#EEF1EA] border border-[#E0E5DA] px-2.5 py-0.5 rounded-full"
                         >
                           {tag}
                         </span>
@@ -222,12 +222,12 @@ export default function WebDevelopment() {
                     href={site.url}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="bg-[#072B17] hover:bg-[#557D14] text-white px-4 py-2 rounded-full text-xs font-semibold transition-all inline-flex items-center gap-1.5 shadow-xs"
+                    className="bg-[#042B1A] hover:bg-[#526E06] text-white px-4 py-2 rounded-full text-xs font-semibold transition-all inline-flex items-center gap-1.5 shadow-xs"
                   >
                     <span>Visit Site</span>
                     <ExternalLink size={12} />
                   </a>
-                  <span className="font-mono-tech text-[10px] text-[#78887E]">
+                  <span className="font-mono-tech text-[10px] text-[#738379]">
                     0{index + 1} / 0{filteredSites.length}
                   </span>
                 </div>

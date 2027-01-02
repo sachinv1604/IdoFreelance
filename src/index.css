@@ -6,16 +6,16 @@
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* IdoFreelance Brand Palette — Derived from new_logo.jpeg */
-  --color-forest-950: #041b0e;
-  --color-forest-900: #072b17;
-  --color-forest-800: #0c3b21;
-  --color-forest-700: #144d2d;
+  /* IdoFreelance Brand Palette — Exact shades from new_logo.png */
+  --color-forest-950: #021d11;
+  --color-forest-900: #042b1a;
+  --color-forest-800: #0a3b25;
+  --color-forest-700: #134a31;
 
-  --color-olive-600: #557d14;
-  --color-olive-500: #66941a;
-  --color-olive-400: #82b823;
-  --color-olive-100: #edf5de;
+  --color-olive-600: #526e06;
+  --color-olive-500: #63820c;
+  --color-olive-400: #9cb354;
+  --color-olive-100: #ebf0e1;
 
   --color-canvas-50: #ffffff;
   --color-canvas-100: #f7f8f5;
@@ -23,10 +23,10 @@
   --color-canvas-300: #e0e5da;
   --color-canvas-400: #cdd5c4;
 
-  --color-ink-900: #072b17;
-  --color-ink-700: #244030;
-  --color-ink-500: #516358;
-  --color-ink-400: #78887e;
+  --color-ink-900: #042b1a;
+  --color-ink-700: #1e3b2c;
+  --color-ink-500: #4c5e53;
+  --color-ink-400: #738379;
 }
 
 html {
@@ -36,7 +36,7 @@ html {
 
 body {
   background-color: #f7f8f5;
-  color: #072b17;
+  color: #042b1a;
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -49,31 +49,6 @@ body {
 .font-display {
   font-family: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
   letter-spacing: -0.02em;
-}
-
-@keyframes headerBorderSpin {
-  0% {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  100% {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-}
-
-.header-moving-border {
-  animation: headerBorderSpin 4.5s linear infinite;
-}
-
-.header-border-mask {
-  padding: 3.5px;
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  mask-composite: exclude;
 }
 
 .font-mono-tech {
@@ -90,15 +65,15 @@ body {
 
 .bg-tech-grid-dark {
   background-image:
-    linear-gradient(to right, rgba(130, 184, 35, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(130, 184, 35, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(156, 179, 84, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(156, 179, 84, 0.08) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
 /* Crisp custom scrollbar matching the forest & olive aesthetic */
 .trendy-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #072b17 #eef1ea;
+  scrollbar-color: #042b1a #eef1ea;
 }
 .trendy-scrollbar::-webkit-scrollbar {
   height: 7px;
@@ -109,12 +84,12 @@ body {
   border-radius: 9999px;
 }
 .trendy-scrollbar::-webkit-scrollbar-thumb {
-  background: #072b17;
+  background: #042b1a;
   border-radius: 9999px;
   border: 1.5px solid #eef1ea;
 }
 .trendy-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #557d14;
+  background: #526e06;
 }
 
 /* Kinetic marquee */

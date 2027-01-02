@@ -59,14 +59,14 @@ export default function Pricing() {
     <section id="pricing" className="py-20 md:py-28 bg-[#F7F8F5] bg-tech-grid border-t border-[#E0E5DA]">
       <div className="container mx-auto px-5 sm:px-6">
         <div className="text-center mb-16 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#CDD5C4] font-mono-tech text-[11px] font-semibold text-[#557D14] mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#CDD5C4] font-mono-tech text-[11px] font-semibold text-[#526E06] mb-4">
             <span>[04] TRANSPARENT INVESTMENT</span>
           </div>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="tracking-tight text-[#072B17]"
+            className="tracking-tight text-[#042B1A]"
           >
             <span className="font-editorial italic text-4xl sm:text-5xl font-normal block">
               Simple, Honest &amp;
@@ -75,7 +75,7 @@ export default function Pricing() {
               Transparent Pricing
             </span>
           </motion.h2>
-          <p className="text-[#516358] max-w-2xl mx-auto mt-4 text-sm sm:text-base">
+          <p className="text-[#4C5E53] max-w-2xl mx-auto mt-4 text-sm sm:text-base">
             Choose the package tailored to your business stage. Studio-grade craftsmanship with fast turnaround.
           </p>
         </div>
@@ -91,12 +91,12 @@ export default function Pricing() {
               whileHover={{ y: -4 }}
               className={`relative p-7 rounded-[28px] flex flex-col justify-between transition-all duration-300 ${
                 plan.popular
-                  ? 'bg-[#072B17] text-white border-2 border-[#557D14] shadow-[0_24px_50px_-15px_rgba(7,43,23,0.45)] lg:-translate-y-2'
-                  : 'bg-white text-[#072B17] border border-[#CDD5C4] shadow-sm hover:shadow-lg hover:border-[#557D14]/60'
+                  ? 'bg-[#042B1A] text-white border-2 border-[#526E06] shadow-[0_24px_50px_-15px_rgba(7,43,23,0.45)] lg:-translate-y-2'
+                  : 'bg-white text-[#042B1A] border border-[#CDD5C4] shadow-sm hover:shadow-lg hover:border-[#526E06]/60'
               }`}
             >
               {plan.popular && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#82B823] text-[#072B17] px-4 py-0.5 rounded-full font-mono-tech text-[10px] font-bold uppercase tracking-wider shadow-sm whitespace-nowrap">
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#526E06] text-white px-4 py-0.5 rounded-full font-mono-tech text-[10px] font-bold uppercase tracking-wider shadow-sm whitespace-nowrap border border-[#9CB354]/40">
                   Most Popular
                 </div>
               )}
@@ -106,7 +106,7 @@ export default function Pricing() {
                   <h3 className="font-display text-xl font-bold">{plan.name}</h3>
                   <span
                     className={`font-mono-tech text-[10px] px-2 py-0.5 rounded-md ${
-                      plan.popular ? 'bg-[#144D2D] text-[#82B823]' : 'bg-[#EEF1EA] text-[#516358]'
+                      plan.popular ? 'bg-[#134A31] text-[#9CB354]' : 'bg-[#EEF1EA] text-[#4C5E53]'
                     }`}
                   >
                     {plan.code}
@@ -115,30 +115,30 @@ export default function Pricing() {
 
                 <div className="flex items-baseline gap-1.5 mb-3">
                   <span className="font-display text-4xl font-extrabold tracking-tight">{plan.price}</span>
-                  <span className={`font-mono-tech text-[11px] ${plan.popular ? 'text-[#EDF5DE]/70' : 'text-[#78887E]'}`}>
+                  <span className={`font-mono-tech text-[11px] ${plan.popular ? 'text-[#EBF0E1]/70' : 'text-[#738379]'}`}>
                     / package
                   </span>
                 </div>
 
-                <p className={`text-xs leading-relaxed mb-6 min-h-[36px] ${plan.popular ? 'text-[#EDF5DE]/80' : 'text-[#516358]'}`}>
+                <p className={`text-xs leading-relaxed mb-6 min-h-[36px] ${plan.popular ? 'text-[#EBF0E1]/80' : 'text-[#4C5E53]'}`}>
                   {plan.description}
                 </p>
 
                 <ul
                   className={`space-y-3 mb-8 pt-4 border-t border-dashed ${
-                    plan.popular ? 'border-[#144D2D]' : 'border-[#E0E5DA]'
+                    plan.popular ? 'border-[#134A31]' : 'border-[#E0E5DA]'
                   }`}
                 >
                   {plan.features.map((feature, idx) => (
                     <li key={idx} className="flex items-start gap-2.5 text-xs">
                       <span
                         className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
-                          plan.popular ? 'bg-[#557D14] text-white' : 'bg-[#EDF5DE] text-[#557D14]'
+                          plan.popular ? 'bg-[#526E06] text-white' : 'bg-[#EBF0E1] text-[#526E06]'
                         }`}
                       >
                         <Check size={11} strokeWidth={3} />
                       </span>
-                      <span className={plan.popular ? 'text-[#EDF5DE]/90' : 'text-[#244030]'}>
+                      <span className={plan.popular ? 'text-[#EBF0E1]/90' : 'text-[#1E3B2C]'}>
                         {feature}
                       </span>
                     </li>
@@ -156,8 +156,8 @@ export default function Pricing() {
                 whileTap={{ scale: 0.98 }}
                 className={`w-full inline-flex items-center justify-center gap-2 py-3 rounded-full text-xs font-bold transition-all shadow-xs ${
                   plan.popular
-                    ? 'bg-[#82B823] hover:bg-[#93CE2B] text-[#072B17]'
-                    : 'bg-[#072B17] hover:bg-[#0C3B21] text-white'
+                    ? 'bg-[#526E06] hover:bg-[#63820C] text-white'
+                    : 'bg-[#042B1A] hover:bg-[#0A3B25] text-white'
                 }`}
               >
                 <span>Choose {plan.name}</span>
@@ -169,8 +169,8 @@ export default function Pricing() {
 
         {/* Bottom Guarantee Pill */}
         <div className="mt-12 flex justify-center">
-          <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white border border-[#CDD5C4] text-xs font-medium text-[#244030] shadow-xs">
-            <ShieldCheck size={16} className="text-[#557D14]" />
+          <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white border border-[#CDD5C4] text-xs font-medium text-[#1E3B2C] shadow-xs">
+            <ShieldCheck size={16} className="text-[#526E06]" />
             <span>Direct WhatsApp collaboration · No hidden fees · Custom enterprise quotes available</span>
           </div>
         </div>
