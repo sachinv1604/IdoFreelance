@@ -1,53 +1,63 @@
 import { motion } from 'framer-motion';
-import { Check, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { Check, ArrowUpRight, ShieldCheck, Sparkles } from 'lucide-react';
 
 const plans = [
   {
-    name: 'Starter',
+    name: 'AI & Creative Starter',
     code: 'TIER_01',
-    price: '₹899',
-    description: 'Best for small local shops needing regular promotional posters.',
-    features: ['Event and festival posters', '2 posters per week', '3 Revisions included'],
-    popular: false,
-  },
-  {
-    name: 'Standard',
-    code: 'TIER_02',
-    price: '₹2499',
-    description: 'Great for businesses starting to build their online brand presence.',
+    price: '₹799',
+    marketPrice: '₹1,499',
+    description: 'Best for small local shops & creators starting with AI promo reels and posters.',
     features: [
-      'Social Media Management',
-      '2 posters per week',
-      'Event and festival posters',
+      '1 AI Video / Reel Promo Ad',
+      '2 Custom Posters per week',
+      'AI-enhanced product visuals',
+      'Event & festival creatives',
       '3 Revisions included',
     ],
     popular: false,
   },
   {
-    name: 'Premium',
-    code: 'TIER_03',
-    price: '₹5499',
-    description: 'Ideal for businesses ready to scale and convert visitors effectively.',
+    name: 'AI Social Growth',
+    code: 'TIER_02',
+    price: '₹1,999',
+    marketPrice: '₹3,999',
+    description: 'Great for businesses automating replies and growing on social media.',
     features: [
-      'Landing page website',
+      'WhatsApp AI Auto-Reply Chatbot',
+      '2 AI Video Reels per month',
       'Social Media Management',
-      '3 posters per week',
-      'Event & festival posters',
+      '2 Posters per week + Festival Ads',
       '3 Revisions included',
+    ],
+    popular: false,
+  },
+  {
+    name: 'Web + AI Launchpad',
+    code: 'TIER_03',
+    price: '₹3,999',
+    marketPrice: '₹7,999',
+    description: 'Complete website + AI lead capture built to convert visitors 24/7.',
+    features: [
+      'Custom Responsive Landing Page',
+      'Web / WhatsApp AI Chatbot',
+      'AI Lead-Capture Automation',
+      '2 AI Promo Videos + 3 Posters/week',
+      '4 Revisions included',
     ],
     popular: true,
   },
   {
-    name: 'Pro',
+    name: 'Full AI Automation Pro',
     code: 'TIER_04',
-    price: '₹8499',
-    description: 'For serious businesses aiming for top-level quality and search presence.',
+    price: '₹6,499',
+    marketPrice: '₹12,999',
+    description: 'For ambitious brands ready for AI voice agents, web & full workflow automation.',
     features: [
-      'Landing page website',
-      'Google My Business setup',
-      'Social Media Management',
-      '4 posters per week',
-      'Event and festival posters',
+      'Custom Website + Google Business Setup',
+      'AI Voice Agent (Booking & Support)',
+      'WhatsApp Bot + CRM/Sheet Workflows',
+      '4 AI Video Ads + 4 Posters/week',
       '5 Revisions included',
     ],
     popular: false,
@@ -60,7 +70,8 @@ export default function Pricing() {
       <div className="container mx-auto px-5 sm:px-6">
         <div className="text-center mb-16 max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#CDD5C4] font-mono-tech text-[11px] font-semibold text-[#526E06] mb-4">
-            <span>[04] TRANSPARENT INVESTMENT</span>
+            <Sparkles size={12} />
+            <span>[04] STARTUP LAUNCH PRICING</span>
           </div>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -69,14 +80,14 @@ export default function Pricing() {
             className="tracking-tight text-[#042B1A]"
           >
             <span className="font-editorial italic text-4xl sm:text-5xl font-normal block">
-              Simple, Honest &amp;
+              Fresher-Friendly,
             </span>
             <span className="font-display font-extrabold text-3xl sm:text-5xl block mt-1">
-              Transparent Pricing
+              Transparent Startup Pricing
             </span>
           </motion.h2>
           <p className="text-[#4C5E53] max-w-2xl mx-auto mt-4 text-sm sm:text-base">
-            Choose the package tailored to your business stage. Studio-grade craftsmanship with fast turnaround.
+            Agency-quality AI videos, voice agents, websites, and designs at early-stage startup rates—designed to help your business grow without heavy agency retainers.
           </p>
         </div>
 
@@ -91,7 +102,7 @@ export default function Pricing() {
               whileHover={{ y: -4 }}
               className={`relative p-7 rounded-[28px] flex flex-col justify-between transition-all duration-300 ${
                 plan.popular
-                  ? 'bg-[#042B1A] text-white border-2 border-[#526E06] shadow-[0_24px_50px_-15px_rgba(7,43,23,0.45)] lg:-translate-y-2'
+                  ? 'bg-[#042B1A] text-white border-2 border-[#526E06] shadow-[0_24px_50px_-15px_rgba(4,43,26,0.45)] lg:-translate-y-2'
                   : 'bg-white text-[#042B1A] border border-[#CDD5C4] shadow-sm hover:shadow-lg hover:border-[#526E06]/60'
               }`}
             >
@@ -102,10 +113,10 @@ export default function Pricing() {
               )}
 
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="font-display text-xl font-bold">{plan.name}</h3>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <h3 className="font-display text-lg font-bold leading-snug">{plan.name}</h3>
                   <span
-                    className={`font-mono-tech text-[10px] px-2 py-0.5 rounded-md ${
+                    className={`font-mono-tech text-[10px] px-2 py-0.5 rounded-md shrink-0 ${
                       plan.popular ? 'bg-[#134A31] text-[#9CB354]' : 'bg-[#EEF1EA] text-[#4C5E53]'
                     }`}
                   >
@@ -113,12 +124,23 @@ export default function Pricing() {
                   </span>
                 </div>
 
-                <div className="flex items-baseline gap-1.5 mb-3">
+                <div className="flex items-baseline gap-2 mb-1">
                   <span className="font-display text-4xl font-extrabold tracking-tight">{plan.price}</span>
-                  <span className={`font-mono-tech text-[11px] ${plan.popular ? 'text-[#EBF0E1]/70' : 'text-[#738379]'}`}>
-                    / package
+                  <span
+                    className={`font-mono-tech text-xs line-through ${
+                      plan.popular ? 'text-[#EBF0E1]/45' : 'text-[#738379]'
+                    }`}
+                  >
+                    {plan.marketPrice}
                   </span>
                 </div>
+                <p
+                  className={`font-mono-tech text-[10px] uppercase tracking-wider mb-3 ${
+                    plan.popular ? 'text-[#9CB354]' : 'text-[#526E06]'
+                  }`}
+                >
+                  Startup Launch Rate / package
+                </p>
 
                 <p className={`text-xs leading-relaxed mb-6 min-h-[36px] ${plan.popular ? 'text-[#EBF0E1]/80' : 'text-[#4C5E53]'}`}>
                   {plan.description}
@@ -171,7 +193,7 @@ export default function Pricing() {
         <div className="mt-12 flex justify-center">
           <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white border border-[#CDD5C4] text-xs font-medium text-[#1E3B2C] shadow-xs">
             <ShieldCheck size={16} className="text-[#526E06]" />
-            <span>Direct WhatsApp collaboration · No hidden fees · Custom enterprise quotes available</span>
+            <span>Startup launch rates · Direct WhatsApp support · Custom AI &amp; Web bundles available</span>
           </div>
         </div>
       </div>

@@ -71,7 +71,7 @@ export default function Navbar() {
           <a href="#home" className="flex items-center gap-2 group shrink-0 pl-1 py-0.5">
             <img
               src={logoImg}
-              alt="IdoFreelance Digital Services Agency"
+              alt="IedoFreelance Digital Services Agency"
               className="h-11 sm:h-12 md:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
             />
           </a>
@@ -162,7 +162,7 @@ export default function Navbar() {
               <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#EEF1EA]">
                 <img
                   src={logoImg}
-                  alt="IdoFreelance"
+                  alt="IedoFreelance"
                   className="h-10 w-auto object-contain"
                 />
                 <div className="flex items-center gap-1.5 text-[11px] font-mono-tech text-[#526E06] bg-[#EBF0E1] px-2.5 py-1 rounded-full">

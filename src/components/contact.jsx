@@ -47,7 +47,7 @@ export default function Contact() {
               </div>
               <p className="text-[#EBF0E1]/90 leading-relaxed text-sm md:text-base font-editorial italic">
                 &ldquo;Hi, I&rsquo;m Sachin N V, a final year BCA student and passionate designer and web developer.
-                Under <span className="font-sans font-bold text-white not-italic">IdoFreelance</span>, I craft clean,
+                Under <span className="font-sans font-bold text-white not-italic">IedoFreelance</span>, I craft clean,
                 high-impact digital solutions and visual branding for ambitious brands and local businesses.&rdquo;
               </p>
             </div>

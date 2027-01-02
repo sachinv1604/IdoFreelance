@@ -28,7 +28,7 @@ export default function PrivacyPolicy({ onBack }) {
           <section className="mb-8">
             <h2 className="text-xl font-bold text-[#042B1A] mb-3">1. Introduction</h2>
             <p className="text-sm leading-relaxed text-[#4C5E53]">
-              Welcome to <span className="font-semibold text-[#042B1A]">IdoFreelance</span>. We value your privacy and are committed to protecting your personal data. This privacy policy explains how we handle your information when you visit our website.
+              Welcome to <span className="font-semibold text-[#042B1A]">IedoFreelance</span>. We value your privacy and are committed to protecting your personal data. This privacy policy explains how we handle your information when you visit our website.
             </p>
           </section>
 

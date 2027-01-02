@@ -13,7 +13,7 @@ export default function Footer({ setView }) {
             <div className="inline-flex items-center bg-white rounded-2xl px-3.5 py-2 mb-5 shadow-sm">
               <img
                 src={logoImg}
-                alt="IdoFreelance Digital Services Agency"
+                alt="IedoFreelance Digital Services Agency"
                 className="h-9 w-auto object-contain"
               />
             </div>
@@ -128,7 +128,7 @@ export default function Footer({ setView }) {
         {/* Bottom Bar */}
         <div className="border-t border-[#134A31] pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
           <p className="text-[#EBF0E1]/60">
-            &copy; {currentYear} Sachin N V &middot; <span className="text-white font-semibold">IdoFreelance</span>. All rights reserved.
+            &copy; {currentYear} Sachin N V &middot; <span className="text-white font-semibold">IedoFreelance</span>. All rights reserved.
           </p>
           <div className="flex gap-6">
             <button
