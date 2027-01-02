@@ -3,31 +3,30 @@ import { Check, ArrowUpRight, ShieldCheck, Sparkles } from 'lucide-react';
 
 const plans = [
   {
-    name: 'AI & Creative Starter',
+    name: 'AI Video Starter',
     code: 'TIER_01',
     price: '₹799',
     marketPrice: '₹1,499',
-    description: 'Best for small local shops & creators starting with AI promo reels and posters.',
+    description: 'Best for startups & creators launching high-converting AI video ads and product visuals.',
     features: [
-      '1 AI Video / Reel Promo Ad',
-      '2 Custom Posters per week',
-      'AI-enhanced product visuals',
-      'Event & festival creatives',
+      '2 AI Video / Reel Promo Ads',
+      'AI-generated product & ad visuals',
+      'AI script & voiceover production',
       '3 Revisions included',
     ],
     popular: false,
   },
   {
-    name: 'AI Social Growth',
+    name: 'AI Bot & Automation',
     code: 'TIER_02',
     price: '₹1,999',
     marketPrice: '₹3,999',
-    description: 'Great for businesses automating replies and growing on social media.',
+    description: 'Great for businesses automating customer replies and lead capture on WhatsApp.',
     features: [
-      'WhatsApp AI Auto-Reply Chatbot',
-      '2 AI Video Reels per month',
-      'Social Media Management',
-      '2 Posters per week + Festival Ads',
+      'WhatsApp or Web AI Chatbot Setup',
+      'Trained on your catalog & FAQs',
+      'Auto lead capture to Google Sheets',
+      '2 AI Promo Reels included',
       '3 Revisions included',
     ],
     popular: false,
@@ -37,27 +36,27 @@ const plans = [
     code: 'TIER_03',
     price: '₹3,999',
     marketPrice: '₹7,999',
-    description: 'Complete website + AI lead capture built to convert visitors 24/7.',
+    description: 'Complete modern website + 24/7 AI assistant built to convert visitors automatically.',
     features: [
-      'Custom Responsive Landing Page',
-      'Web / WhatsApp AI Chatbot',
-      'AI Lead-Capture Automation',
-      '2 AI Promo Videos + 3 Posters/week',
+      'Custom Responsive Business Website',
+      'Embedded Web & WhatsApp AI Bot',
+      'Automated Inquiry & Booking Flows',
+      'Google Business & SEO Setup',
       '4 Revisions included',
     ],
     popular: true,
   },
   {
-    name: 'Full AI Automation Pro',
+    name: 'AI Voice & Scale Pro',
     code: 'TIER_04',
     price: '₹6,499',
     marketPrice: '₹12,999',
-    description: 'For ambitious brands ready for AI voice agents, web & full workflow automation.',
+    description: 'For ambitious brands ready for AI voice agents, custom web apps & full automation.',
     features: [
-      'Custom Website + Google Business Setup',
-      'AI Voice Agent (Booking & Support)',
-      'WhatsApp Bot + CRM/Sheet Workflows',
-      '4 AI Video Ads + 4 Posters/week',
+      'Custom Website + AI Integrations',
+      '24/7 AI Voice Agent (Calls & Bookings)',
+      'WhatsApp AI Bot + CRM Automation',
+      '4 AI Video Commercials / Reels',
       '5 Revisions included',
     ],
     popular: false,
@@ -87,7 +86,7 @@ export default function Pricing() {
             </span>
           </motion.h2>
           <p className="text-[#4C5E53] max-w-2xl mx-auto mt-4 text-sm sm:text-base">
-            Agency-quality AI videos, voice agents, websites, and designs at early-stage startup rates—designed to help your business grow without heavy agency retainers.
+            Agency-quality AI videos, voice agents, chatbots, and websites at early-stage startup rates—built to help you scale without heavy agency retainers.
           </p>
         </div>
 

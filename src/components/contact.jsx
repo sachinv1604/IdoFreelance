@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, MessageCircle, Copy, Check } from 'lucide-react';
 
-const projectPresets = ['AI Video Ad', 'AI Voice Agent', 'AI Chatbot', 'Website + AI', 'Poster Pack'];
+const projectPresets = ['AI Video Ad', 'AI Voice Agent', 'AI Chatbot', 'AI Automation', 'Website + AI'];
 
 export default function Contact() {
   const [formData, setFormData] = useState({
