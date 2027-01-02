@@ -146,7 +146,7 @@ export default function Hero() {
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#042B1A] text-white shadow-sm mb-7"
           >
-            <Sparkles size={13} className="text-[#9CB354] animate-pulse" />
+
             <span className="font-mono-tech text-[11px] font-semibold tracking-wider uppercase">
               AI-First Digital Services Agency
             </span>
